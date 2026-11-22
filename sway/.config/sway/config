@@ -243,7 +243,7 @@ bar {
     # Styled after the waybar in https://github.com/n3tw0rth/nix-config
     position bottom
     height 28
-    font pango:IosevkaTerm Nerd Font, monospace 10
+    font pango:JetBrainsMono Nerd Font, monospace 10
     status_command ~/.config/sway/status.py
     status_padding 0
     status_edge_padding 10
@@ -271,6 +271,11 @@ assign [app_id="Postman"] workspace 3
 assign [class="ghidra-Ghidra"] workspace 3
 
 exec swaymsg 'workspace 10; exec firefox'
+# GTK apps on Wayland take font smoothing from gsettings, not fontconfig
+exec_always gsettings set org.gnome.desktop.interface font-antialiasing rgba
+exec_always gsettings set org.gnome.desktop.interface font-rgba-order rgb
+exec_always gsettings set org.gnome.desktop.interface font-hinting slight
+
 exec swaymsg "workspace 9; exec terminator -e 'tmux attach -t nixos || tmux new -s nixos'"
 exec swaymsg "workspace 6; exec terminator -e 'cd /tmp && nvim tmpnotes'"
 

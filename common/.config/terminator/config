@@ -1,17 +1,18 @@
 [global_config]
   borderless = True
   extra_styling = False
+  cell_height = 1.15
 [keybindings]
 [profiles]
   [[default]]
     background_darkness = 0.99
     background_type = transparent
-    font = IosevkaTerm Nerd Font 13
+    font = JetBrainsMono Nerd Font 12
     show_titlebar = False
     scrollbar_position = hidden
     use_system_font = False
   [[slides]]
-    font = IosevkaTerm Nerd Font Bold 20
+    font = JetBrainsMono Nerd Font Bold 20
     show_titlebar = False
     scrollbar_position = hidden
     use_system_font = False

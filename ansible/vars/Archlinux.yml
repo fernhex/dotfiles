@@ -38,6 +38,7 @@ sway_packages:
   - xorg-xwayland   # X11 apps (Java GUIs like Ghidra) under sway
   - jq
   - ttf-iosevkaterm-nerd
+  - ttf-jetbrains-mono-nerd
 
 i3_packages:
   - i3-wm
