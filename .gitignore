@@ -1,0 +1,13 @@
+# ~/.claude is stowed from common/.claude, so Claude Code writes its runtime
+# state here (credentials, history, sessions, project transcripts).
+# Ignore everything by default and list only the config files to keep.
+common/.claude/*
+!common/.claude/CLAUDE.md
+!common/.claude/settings.json
+!common/.claude/hooks/
+!common/.claude/skills/
+common/.claude/skills/synced/
+common/.claude/skills/.trash/
+
+# tmux -v writes debug logs to the current directory
+tmux-*.log

@@ -3,6 +3,18 @@
 setup *args:
     ansible-playbook ansible/playbook.yml -K {{args}}
 
+# Install Steam with Proton for Windows games (Arch only); the package list
+# lives in ansible/vars/Archlinux.yml (gaming_packages)
+gaming:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! grep -q '^\[multilib\]' /etc/pacman.conf; then
+        echo "Enable [multilib] in /etc/pacman.conf first" >&2
+        exit 1
+    fi
+    pkgs="$(python3 -c "import yaml; print(' '.join(yaml.safe_load(open('ansible/vars/Archlinux.yml'))['gaming_packages']))")"
+    sudo pacman -Syu --needed $pkgs
+
 # Runs outside Ansible so sudo can prompt for a password; the package list
 # lives in ansible/vars/Archlinux.yml (pwn_packages)
 # Install the ethical hacking / CTF tools with paru (Arch only)

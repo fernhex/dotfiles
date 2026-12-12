@@ -84,6 +84,17 @@ snaps: []
 # Built from source when true
 build_picom: false
 
+# Steam (ships Proton) and the 32-bit Vulkan driver it needs, installed by
+# `just gaming`. Needs [multilib] in /etc/pacman.conf. Swap the radeon
+# drivers for vulkan-intel / nvidia-utils (and lib32-) on other GPUs.
+gaming_packages:
+  - steam
+  - vulkan-radeon
+  - lib32-vulkan-radeon
+  - lib32-mesa
+  - gamemode          # `gamemoderun %command%` in a game's launch options
+  - lib32-gamemode
+
 # Ethical hacking / CTF tools, installed with paru by `just pwn` (repo and
 # AUR packages alike). Mirrors modules/pwn in the nix-config repo.
 pwn_packages:

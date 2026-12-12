@@ -106,6 +106,7 @@ alias cr='cargo run'
 alias zl='zk list -i'
 alias ze='zk edit -i'
 alias sss='systemctl suspend'
+alias fl='wine "$HOME/.wine/drive_c/Program Files/Image-Line/FL Studio 2025/FL64.exe" &>/dev/null & disown'
 alias getip='ip=$(curl -s ipinfo.io/ip) && echo "$ip" && if [ -n "$WAYLAND_DISPLAY" ]; then printf %s "$ip" | wl-copy; else printf %s "$ip" | xclip -selection clipboard; fi'
 
 # to enable completions for git with the alias
